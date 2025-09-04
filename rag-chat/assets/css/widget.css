@@ -1,0 +1,23 @@
+.rag-chat-widget{position:fixed;z-index:99999;font-family:system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, sans-serif}
+.rag-chat-widget.bottom-right{right:16px;bottom:16px}
+.rag-chat-widget.bottom-left{left:16px;bottom:16px}
+.rag-chat-toggle{background:#1f2937;color:#fff;border:none;border-radius:999px;padding:10px 14px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.rag-chat-window{position:fixed;inset:auto 16px 72px auto;width:340px;max-width:90vw;max-height:60vh;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);display:flex;flex-direction:column;overflow:hidden}
+.rag-chat-widget.bottom-left .rag-chat-window{left:16px;right:auto}
+.rag-chat-messages{padding:12px;overflow:auto;flex:1;background:#f9fafb}
+.rag-chat-message{padding:8px 10px;margin:6px 0;border-radius:8px;line-height:1.4}
+.rag-chat-message.user{background:#dbeafe;align-self:flex-end}
+.rag-chat-message.assistant{background:#f3f4f6}
+.rag-chat-form{display:flex;border-top:1px solid #e5e7eb}
+.rag-chat-form input[type=text]{flex:1;padding:10px;border:none;outline:none}
+.rag-chat-form button{background:#111827;color:#fff;border:none;padding:10px 12px;cursor:pointer}
+
+@media (prefers-color-scheme: dark){
+	.rag-chat-window{background:#111827;border-color:#374151}
+	.rag-chat-messages{background:#0b1220}
+	.rag-chat-message.user{background:#1e3a8a;color:#e5e7eb}
+	.rag-chat-message.assistant{background:#111827;color:#e5e7eb}
+	.rag-chat-toggle{background:#2563eb}
+	.rag-chat-form button{background:#2563eb}
+}
+
