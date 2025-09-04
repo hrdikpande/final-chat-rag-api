@@ -34,7 +34,7 @@ class Widget {
 \t\techo $this->get_widget_markup();
 \t}
 
-\tpublic function shortcode(): string {
+\tpublic function shortcode( $atts = [], $content = '', $tag = '' ): string {
 \t\treturn $this->get_widget_markup();
 \t}
 

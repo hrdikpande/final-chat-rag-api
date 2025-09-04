@@ -47,8 +47,8 @@ class AnalyticsPage {
 \t\t\t\t<tr>
 \t\t\t\t\t<td><?php echo esc_html( $r['created_at'] ?? '' ); ?></td>
 \t\t\t\t\t<td><?php echo esc_html( $r['user_id'] ?: '-' ); ?></td>
-\t\t\t\t\t<td><?php echo esc_html( mb_strimwidth( $r['question'] ?? '', 0, 120, '…' ) ); ?></td>
-\t\t\t\t\t<td><?php echo esc_html( mb_strimwidth( wp_strip_all_tags( $r['answer'] ?? '' ), 0, 120, '…' ) ); ?></td>
+\t\t\t\t\t<td><?php echo esc_html( $this->safe_truncate( $r['question'] ?? '', 120 ) ); ?></td>
+\t\t\t\t\t<td><?php echo esc_html( $this->safe_truncate( wp_strip_all_tags( $r['answer'] ?? '' ), 120 ) ); ?></td>
 \t\t\t\t\t<td><?php echo isset( $r['relevance_score'] ) ? esc_html( number_format_i18n( (float) $r['relevance_score'], 3 ) ) : '-'; ?></td>
 \t\t\t\t\t<td><?php echo esc_html( (string) ( $r['latency_ms'] ?? '' ) ); ?></td>
 \t\t\t\t</tr>
@@ -73,5 +73,14 @@ class AnalyticsPage {
 \t\tfclose( $fh );
 \t\texit;
 \t}
+
+private function safe_truncate( string $text, int $limit ): string {
+	$ellipsis = '…';
+	if ( function_exists( 'mb_strimwidth' ) ) {
+		return mb_strimwidth( $text, 0, $limit, $ellipsis );
+	}
+	if ( strlen( $text ) <= $limit ) return $text;
+	return substr( $text, 0, max( 0, $limit - strlen( $ellipsis ) ) ) . $ellipsis;
+}
 }
 
